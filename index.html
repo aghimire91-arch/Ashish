@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Surprise for Sumina 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .container.hide {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #ff1493;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(255, 20, 147, 0.3);
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .floating-emojis {
+            font-size: 2em;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .emoji {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .emoji:nth-child(1) { animation-delay: 0s; }
+        .emoji:nth-child(2) { animation-delay: 0.5s; }
+        .emoji:nth-child(3) { animation-delay: 1s; }
+        .emoji:nth-child(4) { animation-delay: 1.5s; }
+        .emoji:nth-child(5) { animation-delay: 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            font-size: 1.5em;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b6b, #ff1493);
+            color: white;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+            position: fixed;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 9998;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .countdown-container.show {
+            display: flex;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .countdown-timer {
+            font-size: 15em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: countdownPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes countdownPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .countdown-message {
+            font-size: 2.5em;
+            color: white;
+            margin-top: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Photo Display */
+        .photo-display {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .photo-display.show {
+            display: flex;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .photo-display img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            animation: photoZoom 0.8s ease-out;
+            object-fit: contain;
+        }
+
+        @keyframes photoZoom {
+            from {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .photo-message {
+            font-size: 3em;
+            color: white;
+            margin-top: 30px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-in 0.5s both;
+        }
+
+        .celebration {
+            position: fixed;
+            font-size: 3em;
+            pointer-events: none;
+            z-index: 10000;
+            animation: celebrate 2s ease-out forwards;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-300px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Heartbreak effect */
+        .heartbreak {
+            position: fixed;
+            font-size: 4em;
+            pointer-events: none;
+            z-index: 10000;
+            animation: heartbreakFall 2s ease-out forwards;
+        }
+
+        @keyframes heartbreakFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(300px) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .background-hearts {
+            position: fixed;
+            font-size: 2em;
+            color: rgba(255, 20, 147, 0.3);
+            pointer-events: none;
+            animation: fallDown 10s linear infinite;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            display: none;
+            align-items: center;
+            gap: 15px;
+            z-index: 10001;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .music-player.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(200px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .music-icon {
+            font-size: 1.5em;
+            animation: rotate 2s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-text {
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        #soundcloudWidget {
+            position: fixed;
+            bottom: -1000px;
+            left: -1000px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h1>Sumina 💕</h1>
+        <div class="question">Will you be my Valentine?</div>
+        <div class="floating-emojis">
+            <span class="emoji">🌹</span>
+            <span class="emoji">🍫</span>
+            <span class="emoji">🧸</span>
+            <span class="emoji">💌</span>
+            <span class="emoji">✨</span>
+        </div>
+        <div class="buttons">
+            <button id="yesBtn">YES 💖</button>
+            <button id="noBtn">NO</button>
+        </div>
+    </div>
+
+    <!-- Countdown Timer -->
+    <div class="countdown-container" id="countdownContainer">
+        <div class="countdown-timer" id="countdownTimer">3</div>
+        <div class="countdown-message">Get ready for something special... 💕</div>
+    </div>
+
+    <!-- Photo Display -->
+    <div class="photo-display" id="photoDisplay">
+        <img src="photo.jpg" alt="Our Beautiful Memory">
+        <div class="photo-message">You & Me Forever 💕✨</div>
+    </div>
+
+    <div class="music-player" id="musicPlayer">
+        <span class="music-icon">🎵</span>
+        <span class="music-text">Now Playing: Chitthi Bhitra 2</span>
+    </div>
+
+    <iframe id="soundcloudWidget" scrolling="no" frameborder="no" allow="autoplay"></iframe>
+
+    <script src="https://w.soundcloud.com/player/api.js"></script>
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const countdownContainer = document.getElementById('countdownContainer');
+        const countdownTimer = document.getElementById('countdownTimer');
+        const photoDisplay = document.getElementById('photoDisplay');
+        const musicPlayer = document.getElementById('musicPlayer');
+
+        // Create background hearts
+        function createBackgroundHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'background-hearts';
+                    heart.textContent = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 13000);
+                }, i * 200);
+            }
+        }
+
+        createBackgroundHearts();
+        setInterval(createBackgroundHearts, 13000);
+
+        // NO button click handler - shows heartbreak emoji
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show heartbreak emoji
+            createHeartbreak();
+            
+            // Move button to random position
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        });
+
+        // Set initial position for NO button
+        noBtn.style.left = (window.innerWidth / 2 + 100) + 'px';
+        noBtn.style.top = (window.innerHeight / 2 + 50) + 'px';
+
+        // YES button click handler
+        yesBtn.addEventListener('click', function() {
+            // Hide main container
+            mainContainer.classList.add('hide');
+            
+            // Create celebration emojis
+            createCelebration();
+            
+            // Play background music
+            playBackgroundMusic();
+            
+            // Show music player indicator
+            musicPlayer.classList.add('show');
+
+            // Start countdown
+            setTimeout(() => {
+                startCountdown();
+            }, 500);
+        });
+
+        function createCelebration() {
+            const emojis = ['❤️', '💕', '💖', '💗', '💝', '🌹', '✨', '🎉', '💐', '🥰'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const celebration = document.createElement('div');
+                    celebration.className = 'celebration';
+                    celebration.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    celebration.style.left = Math.random() * window.innerWidth + 'px';
+                    celebration.style.top = Math.random() * window.innerHeight + 'px';
+                    document.body.appendChild(celebration);
+                    
+                    setTimeout(() => celebration.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        function createHeartbreak() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heartbreak = document.createElement('div');
+                    heartbreak.className = 'heartbreak';
+                    heartbreak.textContent = '💔';
+                    heartbreak.style.left = Math.random() * window.innerWidth + 'px';
+                    heartbreak.style.top = Math.random() * (window.innerHeight / 2) + 'px';
+                    document.body.appendChild(heartbreak);
+                    
+                    setTimeout(() => heartbreak.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        function startCountdown() {
+            countdownContainer.classList.add('show');
+            let count = 3;
+            countdownTimer.textContent = count;
+
+            const countdownInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownTimer.textContent = count;
+                } else {
+                    clearInterval(countdownInterval);
+                    // Hide countdown and show photo
+                    countdownContainer.classList.remove('show');
+                    photoDisplay.classList.add('show');
+                }
+            }, 1000);
+        }
+
+        function playBackgroundMusic() {
+            const widgetIframe = document.getElementById('soundcloudWidget');
+            const soundcloudUrl = 'https://soundcloud.com/sajjanrajvaidya-scmusic/sets/chitthi-bhitra-2';
+            
+            widgetIframe.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(soundcloudUrl)}&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false`;
+            
+            setTimeout(() => {
+                const widget = SC.Widget(widgetIframe);
+                
+                widget.bind(SC.Widget.Events.READY, function() {
+                    widget.play();
+                    widget.setVolume(70);
+                });
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
